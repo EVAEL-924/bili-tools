@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+# Keep the distributed Windows updater byte-identical, including CRLF and BOM.
+*.bat -text whitespace=cr-at-eol
+*.ps1 -text whitespace=cr-at-eol

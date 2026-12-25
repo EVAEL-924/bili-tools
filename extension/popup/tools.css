@@ -1,0 +1,286 @@
+#tools-panel {
+  --tool-title-gap: 12px;
+}
+#tools-media {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 0 0 66px;
+  padding: 1px 0 9px;
+  box-shadow: inset 0 -1px var(--line);
+}
+#tools-controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 9px;
+  padding-top: var(--tool-title-gap);
+}
+#tools-controls > .section {
+  flex: none;
+  padding: 0;
+  border: 0;
+}
+.speed-form,
+.volume-form {
+  display: grid;
+  align-items: center;
+  margin-top: 8px;
+}
+.speed-form {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.volume-form {
+  grid-template-columns: minmax(0, 1fr) 71px;
+  gap: 12px;
+}
+#volume-range {
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+#volume-range::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--pink) var(--volume-fill), var(--line) var(--volume-fill));
+}
+#volume-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 5px #ce416541, 0 0 0 1px #f6689340;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #volume-range::-webkit-slider-thumb {
+    transition: transform 180ms;
+  }
+  #volume-range:active:not(:disabled)::-webkit-slider-thumb {
+    transform: scale(1.15);
+  }
+}
+#volume-range:disabled { opacity: 0.4; cursor: default; }
+.speed-form button,
+.speed-input {
+  height: 33px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.speed-input {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  border: 1px solid transparent;
+  background: var(--surface);
+  padding: 0 6px 0 2px;
+  color: var(--muted);
+}
+.speed-input:focus-within {
+  background: white;
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px var(--pink-soft);
+}
+.speed-input input {
+  appearance: textfield;
+  width: 38px;
+  min-width: 0;
+  padding: 0;
+  outline: none;
+  text-align: center;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  border: 0;
+  color: var(--text);
+  background: transparent;
+}
+.speed-input input::-webkit-inner-spin-button,
+.speed-input input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.speed-form button {
+  padding: 4px 8px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.preset,
+.frame-controls button,
+.resource-tools button {
+  background: var(--surface);
+  border-color: transparent;
+}
+.preset:hover:not(:disabled),
+.frame-controls button:hover:not(:disabled),
+.resource-tools button:hover:not(:disabled) {
+  color: var(--pink-strong);
+  background: var(--pink-soft);
+  border-color: #ffd3e0;
+}
+.preset.active {
+  color: var(--pink-strong);
+  background: var(--pink-soft);
+}
+.frame-controls {
+  margin-top: 8px;
+}
+.frame-controls,
+.resource-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.frame-controls button,
+.resource-tools button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 38px;
+  border-radius: 11px;
+  gap: 7px;
+  padding: 8px 4px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.frame-controls svg,
+.resource-tools svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.9;
+  color: #616676;
+}
+.resource-tools {
+  margin-top: 8px;
+}
+.resource-tools button {
+  justify-content: flex-start;
+  padding-left: 15px;
+  gap: 10px;
+}
+.resource-tools svg {
+  color: #616777;
+}
+.resource-tools button:hover:not(:disabled) svg {
+  color: inherit;
+}
+.save-button {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 22px;
+  height: var(--save-height);
+}
+.save-button svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2;
+}
+#downloads-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Center the 30px return button on the same 20px heading as the tools. */
+  padding-top: calc(var(--tool-title-gap) - 5px);
+}
+#downloads-panel .section-head,
+#downloads-panel .copy-all {
+  flex: none;
+}
+#downloads-panel .section-head {
+  margin-bottom: 4px;
+}
+#downloads-panel :focus-visible {
+  outline-offset: -2px;
+}
+.resource-list {
+  overflow-y: auto;
+  scrollbar-width: none;
+  /* The edge shadows disappear at the respective ends of the list. */
+  background:
+    linear-gradient(white, transparent) top / 100% 24px local no-repeat,
+    linear-gradient(transparent, white) bottom / 100% 24px local no-repeat,
+    linear-gradient(#2527330d, transparent) top / 100% 8px no-repeat,
+    linear-gradient(transparent, #2527330d) bottom / 100% 8px no-repeat;
+}
+.resource-list::-webkit-scrollbar {
+  display: none;
+}
+.resource-list:focus-visible {
+  outline: 2px solid var(--pink);
+  border-radius: var(--radius);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .resource-list {
+    animation: expand-list 260ms ease-in-out;
+  }
+  @keyframes expand-list {
+    from { max-height: 0; }
+    to { max-height: 100%; }
+  }
+}
+.resource-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  border-bottom: 1px solid var(--line);
+}
+.resource-row > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.resource-row [data-save-track] {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  font-size: 13px;
+}
+.resource-row .icon-button {
+  flex-shrink: 0;
+}
+.copy-all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--save-height);
+  margin-top: 16px;
+  border-radius: 24px;
+}
+.resource-error {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 32px 8px;
+  color: var(--muted);
+  text-align: center;
+}
+@media (max-height: 576px) {
+  .frame-controls button,
+  .resource-tools button { height: 36px; }
+}
+@media (max-height: 545px) {
+  #tools-panel { --tool-title-gap: 10px; }
+  #tools-media { flex-basis: 58px; }
+  .speed-form,
+  .volume-form,
+  .frame-controls,
+  .resource-tools { margin-top: 5px; }
+  .frame-controls button,
+  .resource-tools button { height: 33px; }
+  .resource-tools { row-gap: 7px; }
+}

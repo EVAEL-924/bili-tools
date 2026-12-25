@@ -1,0 +1,7 @@
+Brand: Simple Icons — Bilibili (CC0-1.0)
+https://github.com/simple-icons/simple-icons/blob/develop/icons/bilibili.svg
+Brand color: #fb7299. PNG sizes rendered directly from SVG.
+
+UI: Lucide (ISC), original SVG paths assembled into a sprite.
+License: lucide/LICENSE
+https://github.com/lucide-icons/lucide

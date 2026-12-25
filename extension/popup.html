@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bilibili</title>
+    <link rel="stylesheet" href="popup.css" />
+    <link rel="stylesheet" href="popup/tools.css" />
+    <link rel="stylesheet" href="popup/lists.css" />
+    <link rel="stylesheet" href="popup/settings.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <img src="icons/bilibili.svg" width="26" height="26" alt="" />
+        <span>Bilibili</span>
+      </div>
+      <button
+        id="account"
+        class="account"
+        title="设置"
+        aria-label="设置"
+        hidden
+      ><span class="avatar"></span><span class="username"></span></button>
+    </header>
+    <nav id="tabs" aria-label="功能模块" hidden>
+      <button data-tab="tools" class="tab">通用工具</button>
+      <button data-tab="library" class="tab">稍后再看</button>
+      <button data-tab="sync" class="tab">同步观看</button>
+    </nav>
+    <main id="content">
+      <div id="pages" hidden>
+        <div class="page" data-page="tools" id="tools-panel" aria-label="通用工具">
+          <div id="tools-media"></div>
+          <div class="page-body" id="tools-controls"></div>
+          <div class="page-body" id="downloads-panel" hidden></div>
+          <div class="page-footer" id="tools-footer"></div>
+        </div>
+        <div class="page" data-page="library" aria-label="稍后再看" inert aria-hidden="true">
+          <div class="page-body" id="library-panel" role="region" aria-label="待看列表" tabindex="0"></div>
+        </div>
+        <div class="page" data-page="sync" aria-label="同步观看" inert aria-hidden="true">
+          <div class="page-body" id="sync-panel"></div>
+        </div>
+      </div>
+      <div id="profile-panel"><div class="empty">正在打开…</div></div>
+      <div id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+    </main>
+    <section id="settings" aria-label="设置" hidden></section>
+    <script src="config.js"></script>
+    <script src="routes.js"></script>
+    <script src="media.js"></script>
+    <script src="resources.js"></script>
+    <script src="download.js"></script>
+    <script src="requests.js"></script>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

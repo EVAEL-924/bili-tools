@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "哔哩工具",
+  "version": "1.0.0",
+  "description": "自定义倍速与逐帧查看，视频资源、稍后再看和同步观看。",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "scripting",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://bilibili.com/*",
+    "https://*.bilibili.com/*"
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://bilibili.com/*",
+        "https://*.bilibili.com/*"
+      ],
+      "js": [
+        "page-metadata.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://bilibili.com/*",
+        "https://*.bilibili.com/*"
+      ],
+      "js": [
+        "routes.js",
+        "media.js",
+        "frame-stepper.js",
+        "volume.js",
+        "content/connection.js",
+        "content/progress.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src ws: wss: https://api.bilibili.com;"
+  },
+  "action": {
+    "default_title": "哔哩工具",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+services:
+  sync:
+    build: .
+    ports:
+      - "127.0.0.1:${BILI_PORT:-8000}:8000"
+    volumes:
+      - watch-data:/data
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  watch-data:

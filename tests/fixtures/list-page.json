@@ -1,0 +1,13 @@
+{
+  "playlist": { "id": "424242", "type": 1 },
+  "videoData": {
+    "bvid": "BVtestCoast",
+    "aid": 27182,
+    "cid": 31415,
+    "title": "沿着海岸线，坐一趟慢车",
+    "pic": "http://i1.hdslb.com/bfs/archive/test-coast.jpg",
+    "pages": [{ "cid": 31415, "page": 1, "part": "从港口出发", "duration": 381 }]
+  },
+  "mediaListInfo": { "title": "漫游日记" },
+  "resourceList": [{ "bvid": "BVtestCoast" }, { "bvid": "BVtestHarbor" }]
+}

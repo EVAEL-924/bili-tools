@@ -1,0 +1,57 @@
+[
+  {
+    "raw": "https://www.bilibili.com/video/bvTrip9/?p=02",
+    "targetUrl": "https://www.bilibili.com/video/BVTrip9/?p=2",
+    "libraryKey": "video:BVTrip9", "mediaId": "BVTrip9", "part": "2"
+  },
+  {
+    "raw": "https://www.bilibili.com/zh-Hans/list/42/?spm_id_from=feed&bvid=BVdemo&oid=54&sid=123&tid=9&sort_field=pubtime&desc=0&p=2",
+    "targetUrl": "https://www.bilibili.com/list/42/?bvid=BVdemo&oid=54&sid=123&tid=9&sort_field=pubtime&desc=0&p=2",
+    "libraryKey": "list:42:123:9", "mediaId": "BVdemo", "part": "2"
+  },
+  {
+    "raw": "https://www.bilibili.com/en/list/42?bvid=bad&oid=87&tid=0&t=93&desc=9&p=001",
+    "targetUrl": "https://www.bilibili.com/list/42/?oid=87",
+    "libraryKey": "list:42:0:0", "mediaId": "av87", "part": "1"
+  },
+  {
+    "raw": "https://www.bilibili.com/zh-Hant/video/BVhello?p=9&from=search#t=80",
+    "targetUrl": "https://www.bilibili.com/video/BVhello/?p=9",
+    "libraryKey": "video:BVhello", "mediaId": "BVhello", "part": "9"
+  },
+  {
+    "raw": "https://m.bilibili.com/video/av123?p=0",
+    "targetUrl": "https://www.bilibili.com/video/av123/",
+    "libraryKey": "video:av123", "mediaId": "av123", "part": "1"
+  },
+  {
+    "raw": "https://bilibili.com/video/BVdemo?p=99999999999",
+    "targetUrl": "https://www.bilibili.com/video/BVdemo/?p=100000",
+    "libraryKey": "video:BVdemo", "mediaId": "BVdemo", "part": "100000"
+  },
+  {
+    "raw": "https://www.bilibili.com/en/bangumi/play/ep414/?t=320",
+    "targetUrl": "https://www.bilibili.com/bangumi/play/ep414",
+    "libraryKey": "bangumi:ep414", "mediaId": "ep414", "part": ""
+  },
+  {
+    "raw": "https://www.bilibili.com/bangumi/play/ss123/?from=search",
+    "targetUrl": "https://www.bilibili.com/bangumi/play/ss123",
+    "libraryKey": "bangumi:ss123", "mediaId": "ss123", "part": ""
+  },
+  {
+    "raw": "https://live.bilibili.com/98765?from=home",
+    "targetUrl": "https://live.bilibili.com/98765",
+    "libraryKey": "", "mediaId": "98765", "part": ""
+  },
+  {"raw": "https://www.bilibili.com/en/list/123/?bvid=&bvid=BVextra"},
+  {"raw": "https://www.bilibili.com/zh-Hans/list/0/?oid=54"},
+  {"raw": "https://www.bilibili.com/list/123/?bvid=BV中文"},
+  {"raw": "https://www.bilibili.com/video/BVdemo/other"},
+  {"raw": "https://www.bilibili.com:8080/video/BVdemo/"},
+  {"raw": "https://user@www.bilibili.com/video/BVdemo/"},
+  {"raw": "https://www.bilibili.com.invalid/video/BVdemo"},
+  {"raw": "https://live.bilibili.com/video/BVdemo/"},
+  {"raw": "http://www.bilibili.com/video/BVdemo/"},
+  {"raw": "not a url"}
+]
