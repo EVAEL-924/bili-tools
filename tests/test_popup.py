@@ -53,6 +53,17 @@ def assert_geometry(helper):
     assert size["bodyHeight"] <= size["height"], size
     if size["toolsHeight"] and size["height"] >= 510:
         assert size["toolsScrollHeight"] <= size["toolsHeight"], size
+    return size
+
+
+def wait_for_toolbar_geometry(helper):
+    # Chrome can expose the tabs one frame before it resizes the native popup.
+    wait_for(helper, f"""() => {{
+        const w = {POPUP};
+        return w?.document.querySelector('#tabs')?.hidden === false &&
+            w.document.body.offsetHeight === w.innerHeight;
+    }}""")
+    return assert_geometry(helper)
 
 
 def click(helper, selector):
@@ -121,9 +132,9 @@ def test_toolbar_popup_size_through_setup_tabs_and_browser_restart(tmp_path, ext
                 helper = context.new_page()
                 helper.goto(worker.url.replace("background.js", "qa-helper.html"))
                 worker.evaluate("chrome.action.openPopup()")
-                wait_for(helper, f"Boolean({POPUP}?.document.querySelector('.profile, .section'))")
-                assert_geometry(helper)
                 if not restarting:
+                    wait_for(helper, f"Boolean({POPUP}?.document.querySelector('.profile'))")
+                    assert_geometry(helper)
                     # Submit the actual first-use form through its input handlers.
                     helper.evaluate(
                         f"""() => {{
@@ -134,9 +145,7 @@ def test_toolbar_popup_size_through_setup_tabs_and_browser_restart(tmp_path, ext
                             w.document.querySelector('#profile-form').requestSubmit();
                         }}"""
                     )
-                wait_for(helper, f"{POPUP}?.document.querySelector('#tabs').hidden === false")
-                wait_for(helper, f"{POPUP}.document.body.offsetHeight === {POPUP}.innerHeight")
-                dimensions = geometry(helper)
+                dimensions = wait_for_toolbar_geometry(helper)
                 if screen == "1024x600":
                     assert dimensions["height"] < 600
                 else:
@@ -167,8 +176,8 @@ def test_toolbar_popup_size_through_setup_tabs_and_browser_restart(tmp_path, ext
                 helper.evaluate(f"{POPUP}.close()")
                 wait_for(helper, f"!{POPUP}")
                 worker.evaluate("chrome.action.openPopup()")
-                wait_for(helper, f"{POPUP}?.document.querySelector('#tabs').hidden === false")
-                assert_geometry(helper)
+                reopened = wait_for_toolbar_geometry(helper)
+                assert reopened["height"] == dimensions["height"], (reopened, dimensions)
             finally:
                 context.close()
 
